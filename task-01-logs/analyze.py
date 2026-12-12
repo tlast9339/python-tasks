@@ -3,14 +3,14 @@ class Fas:
         self.count = 0
         self.statuses = {}
 
-    def cykle_for_statuses(self):
+    def cycle_for_statuses(self):
         with open("access.log", "r", encoding="utf8") as file:
             for line in file:
                 n = line.split()
                 self.count += 1
                 self.statuses[n[8]] = 0
 
-    def cykle_for_status_counting(self):
+    def cycle_for_status_counting(self):
         with open("access.log", "r", encoding="utf8") as file:
             for line in file:
                 n = line.split()
