@@ -10,7 +10,7 @@ class Fas:
                 self.count += 1
                 self.statuses[n[8]] = 0
 
-    def cycle_for_status_counting(self):
+    def cycle_for_counting_statuses(self):
         with open("access.log", "r", encoding="utf8") as file:
             for line in file:
                 n = line.split()
@@ -18,8 +18,8 @@ class Fas:
                     self.statuses[n[8]] += 1
 
 f = Fas()
-f.cykle_for_statuses()    
-f.cykle_for_status_counting()
+f.cycle_for_statuses()    
+f.cycle_for_counting_statuses()
 
 print(f"Total statuses:{f.count}")
 print("-"*30)
