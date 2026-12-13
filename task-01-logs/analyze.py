@@ -9,8 +9,7 @@ class FAS:
                 n = line.split()
                 self.count += 1
                 if n[8] not in self.statuses:
-                    self.statuses[n[8]] = 0
-                    self.statuses[n[8]] += 1
+                    self.statuses[n[8]] = 1
                 else:
                     self.statuses[n[8]] += 1
 
