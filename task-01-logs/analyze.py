@@ -1,4 +1,4 @@
-class Fas:
+class FAS:
     def __init__(self):
         self.count = 0
         self.statuses = {}
@@ -14,7 +14,7 @@ class Fas:
                 else:
                     self.statuses[n[8]] += 1
 
-f = Fas()
+f = FAS()
 f.cycle_for_statuses()    
 
 
