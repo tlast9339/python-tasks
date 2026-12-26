@@ -44,3 +44,5 @@ while True:
             if not a.is_alive():
                 print(f"{a.name} впав. Переміг {b.name}")
                 break
+    else:
+        break
