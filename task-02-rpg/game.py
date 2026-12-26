@@ -6,20 +6,20 @@ class Charater:
         self.damage = damage
 
     def attack(self, target):
-        return target.take_damage(self.damage)
+        damage = self.damage + random.randint(-3,3)
+        return target.take_damage(damage)
         
 
     def take_damage(self, amount):
-        damage = amount + random.randint(-3,3)
-        if damage < 0:
-            damage = 0
-        if damage < self.hp:
-            self.hp -= damage
-        elif damage == self.hp:
-            self.hp -= damage     
+        if amount < 0:
+            amount = 0
+        if amount < self.hp:
+            self.hp -= amount
+        elif amount == self.hp:
+            self.hp -= amount     
         else:
             self.hp = 0
-        return damage
+        return amount
 
     def is_alive(self):
         if self.hp > 0:
@@ -33,16 +33,14 @@ class Charater:
 a = Charater(input(), int(input()), int(input()))
 b = Charater(input(), int(input()), int(input()))
 
-while True:
-    if a.is_alive() and b.is_alive():
-        print(f"{a.name} б'є {b.name} на {a.attack(b)}")
-        if not b.is_alive():
-            print(f"{b.name} впав. Переміг {a.name}")
-            break
-        else:
-            print(f"{b.name} б'є {a.name} на {b.attack(a)}")
-            if not a.is_alive():
-                print(f"{a.name} впав. Переміг {b.name}")
-                break
-    else:
+while a.is_alive() and b.is_alive():  
+    print(f"{a.name} б'є {b.name} на {a.attack(b)}")
+    if not b.is_alive():
+        print(f"{b.name} впав. Переміг {a.name}")
         break
+    else:
+        print(f"{b.name} б'є {a.name} на {b.attack(a)}")
+        if not a.is_alive():
+            print(f"{a.name} впав. Переміг {b.name}")
+            break
+    
