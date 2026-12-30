@@ -3,7 +3,7 @@ import random
 class ItemNotFoundError(Exception):
     pass
 class Potion:
-    def __init_(self, name_potin, healf_amount):
+    def __init__(self, name_potin, healf_amount):
         self.name_potion = name_potin
         self.healf_amount = healf_amount
 
@@ -12,30 +12,32 @@ class Potion:
 
 class Inventory:
     def __init__(self):
-        self.items = {}
+        self.items = dict()
 
-    def add(self, potion):
-        if potion in self.items:
-            self.items[potion].append(potion)
+    def add(self, potion: Potion):
+        if potion.name_potion in self.items:
+            self.items[potion.name_potion].append(potion)
             return f"You added potion"
         else:
-            self.items[potion] = [potion]
+            self.items[potion.name_potion] = [potion]
             return f"You added potion"
         
-    def take(self, name):
-        if name in self.items and len(self.items[name]) > 1:
-            self.items[name].pop(0)
-            return name
-        if name in self.items and len(self.items[name]) == 1:
-            self.items.pop(name)
-            return name
+    def take(self, name: str) -> Potion:
+        if name in self.items:
+            xyz_potions: list = self.items[name]
+            if len(xyz_potions) > 1:           
+                return xyz_potions.pop(0)
+            elif len(xyz_potions) == 1:
+                temp_pos = xyz_potions.pop(0)
+                self.items.pop(name)
+                return temp_pos
+            else:
+                raise ItemNotFoundError() 
         else:
             raise ItemNotFoundError()
 
     def __str__(self):
-        if self.items:
-            for _ in self.items:
-                print(f"{_} --- {self.items[_]}")
+        return str(self.items)
        
 class Weapon:
     def __init__(self, name, min_damage, max_damage):
@@ -77,29 +79,23 @@ class Charater:
             self.hp = 0
         return amount
 
-    def heal(self, amount):
+    def heal(self, amount) -> int:
         s_hp = self.hp
         self.hp += amount
         if self.hp >= self.max_hp:
             self.hp = self.max_hp
             healed = self.hp - s_hp
-            return f"You healed {healed} HP"
+            return healed
         else:
-            return f"You healed {amount} HP"
+            return amount
          
 
     def drink(self, name):
         try:
             potion = self.inventory.take(name)
+            return self.heal(potion.healf_amount)
         except ItemNotFoundError:
             return f"You haven't this potion"
-
-        if potion == "Small potion":
-            return self.heal(5)             
-        if potion == "Big potion":
-            return self.heal(10)
-        
-        
             
 
     def is_alive(self):
@@ -117,16 +113,19 @@ class Charater:
 artur = Charater("artur", 10, 1)
 borys = Charater("borys", 10, 2)
 knife = Weapon("knife", 1, 4)
-rapira = Weapon("rapira", 5, 9)
+rapira = Weapon("rapira", 1, 3)
 mlynic = Weapon("mlynic", 10, 11)
+p1 = Potion("Small potion", 5)
+p2 = Potion("Big potion", 10)
 artur.equip(rapira)
 print(f"{artur.name} бере {artur.weapon}")
-print(f"{artur.inventory.add("Small potion")}")
-print(f"{artur.inventory.add("Small potion")}")
+print(f"{artur.inventory.add(p1)}")
+print(f"{artur.inventory.add(p1)}")
+print(f"{artur.inventory.add(p2)}")
 borys.equip(knife)
 print(f"{borys.name} бере {borys.weapon}")
 
-
+print(artur.inventory)
 while artur.is_alive() and borys.is_alive():  
     print(f"{artur.name} б'є {borys.name} на {artur.attack(borys)}. {borys}")
     if not borys.is_alive():
@@ -134,10 +133,10 @@ while artur.is_alive() and borys.is_alive():
         break
     else:
         print(f"{borys.name} б'є {artur.name} на {borys.attack(artur)}. {artur}")
-        print(artur.drink("Big potion"))
-        print(artur.drink("Small potion"))
-        print(f"{artur}")
 
         if not artur.is_alive():
             print(f"{artur.name} впав. Переміг {borys.name}")
             break
+        print(f"{artur} healed: {artur.drink(p1.name_potion)} HP")
+        print(f"{artur} healed: {artur.drink(p2.name_potion)} HP")
+        print(f"{artur}")
