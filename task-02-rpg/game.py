@@ -118,24 +118,27 @@ mlynic = Weapon("mlynic", 10, 11)
 p1 = Potion("Small potion", 5)
 p2 = Potion("Big potion", 10)
 artur.equip(rapira)
-print(f"{artur.name} бере {artur.weapon}")
+print(f"{artur.name} take {artur.weapon}")
 print(f"{artur.inventory.add(p1)}")
 print(f"{artur.inventory.add(p1)}")
 print(f"{artur.inventory.add(p2)}")
 borys.equip(knife)
-print(f"{borys.name} бере {borys.weapon}")
+print(f"{borys.name} take {borys.weapon}")
 
-print(artur.inventory)
+ai = artur.inventory
+for i in ai.items:
+    print(f"{i} x{len(ai.items[i])}")
+    
 while artur.is_alive() and borys.is_alive():  
     print(f"{artur.name} б'є {borys.name} на {artur.attack(borys)}. {borys}")
     if not borys.is_alive():
-        print(f"{borys.name} впав. Переміг {artur.name}")
+        print(f"{borys.name} впав. {artur.name} Won")
         break
     else:
         print(f"{borys.name} б'є {artur.name} на {borys.attack(artur)}. {artur}")
 
         if not artur.is_alive():
-            print(f"{artur.name} впав. Переміг {borys.name}")
+            print(f"{artur.name} впав. {borys.name} Won")
             break
         print(f"{artur} healed: {artur.drink(p1.name_potion)} HP")
         print(f"{artur} healed: {artur.drink(p2.name_potion)} HP")
