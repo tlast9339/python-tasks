@@ -37,7 +37,8 @@ class Inventory:
             raise ItemNotFoundError()
 
     def __str__(self):
-        return str(self.items)
+        parts = [f"{name}: x{len(objs)}" for name, objs in self.items.items()]
+        return "\n".join(parts)
        
 class Weapon:
     def __init__(self, name, min_damage, max_damage):
@@ -125,9 +126,7 @@ print(f"{artur.inventory.add(p2)}")
 borys.equip(knife)
 print(f"{borys.name} take {borys.weapon}")
 
-ai = artur.inventory
-for i in ai.items:
-    print(f"{i} x{len(ai.items[i])}")
+print(artur.inventory)
     
 while artur.is_alive() and borys.is_alive():  
     print(f"{artur.name} б'є {borys.name} на {artur.attack(borys)}. {borys}")
